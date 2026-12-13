@@ -1,0 +1,9 @@
+{
+  "parent": "full_funny:custom/galactic_anvil_0",
+  "textures": {
+    "all": "full_funny:block/galactic_anvil",
+    "particle": "minecraft:block/amethyst_block",
+    "0": "full_funny:block/galactic_anvil"
+  },
+  "render_type": "solid"
+}

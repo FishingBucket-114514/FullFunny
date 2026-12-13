@@ -1,0 +1,23 @@
+{
+  "_fv": 89,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Smithing",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "Blocks.ANVIL#0"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "smithingInputStack": "Blocks.ANVIL#0",
+    "smithingInputAdditionStack": "Items.AMETHYST_SHARD",
+    "smithingInputTemplateStack": "Items.DRAGON_BREATH",
+    "smithingReturnStack": "CUSTOM:GalacticAnvil",
+    "name": "galactic_anvil_crafting",
+    "namespace": "mod"
+  }
+}

@@ -1,0 +1,919 @@
+{
+  "mod_elements": [
+    {
+      "name": "FullFunny",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "full_funny",
+      "metadata": {
+        "files": []
+      }
+    },
+    {
+      "name": "SupernovaWarhammer",
+      "type": "item",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "supernova_warhammer",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/full_funny/models/item/supernova_warhammer.json",
+          "src/main/java/full_funny/item/SupernovaWarhammerItem.java"
+        ]
+      },
+      "path": "~/SupernovaWarhammer"
+    },
+    {
+      "name": "SupernovaWarhammerText",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "supernova_warhammer_text",
+      "metadata": {
+        "dependencies": [],
+        "files": [
+          "src/main/java/full_funny/procedures/SupernovaWarhammerTextProcedure.java"
+        ]
+      },
+      "path": "~/SupernovaWarhammer"
+    },
+    {
+      "name": "SupernovaWarhammerKillMob",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "supernova_warhammer_kill_mob",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "sourceentity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/SupernovaWarhammerKillMobProcedure.java"
+        ]
+      },
+      "path": "~/SupernovaWarhammer"
+    },
+    {
+      "name": "SuperpowerGlow",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "superpower_glow",
+      "metadata": {
+        "dependencies": [],
+        "files": [
+          "src/main/java/full_funny/procedures/SuperpowerGlowProcedure.java"
+        ]
+      },
+      "path": "~/SupernovaWarhammer"
+    },
+    {
+      "name": "SupernovaWarhammerKillCopies",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "supernova_warhammer_kill_copies",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/SupernovaWarhammerKillCopiesProcedure.java"
+        ]
+      },
+      "path": "~/SupernovaWarhammer"
+    },
+    {
+      "name": "SupernovaWarhammerAttackMob",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "supernova_warhammer_attack_mob",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "damagesource",
+            "type": "damagesource"
+          },
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "sourceentity",
+            "type": "entity"
+          },
+          {
+            "name": "amount",
+            "type": "number"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/SupernovaWarhammerAttackMobProcedure.java"
+        ]
+      },
+      "path": "~/SupernovaWarhammer"
+    },
+    {
+      "name": "InformationSync",
+      "type": "enchantment",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "information_sync",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/full_funny/enchantment/information_sync.json"
+        ]
+      },
+      "path": "~/SupernovaWarhammer"
+    },
+    {
+      "name": "BlurryBoundaries",
+      "type": "enchantment",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "blurry_boundaries",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/full_funny/enchantment/blurry_boundaries.json"
+        ]
+      },
+      "path": "~/SupernovaWarhammer"
+    },
+    {
+      "name": "RightClickGalacticAnvil",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "right_click_galactic_anvil",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "hitX",
+            "type": "number"
+          },
+          {
+            "name": "hitY",
+            "type": "number"
+          },
+          {
+            "name": "hitZ",
+            "type": "number"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/RightClickGalacticAnvilProcedure.java"
+        ]
+      },
+      "path": "~/GalacticAnvil"
+    },
+    {
+      "name": "GalacticAnvil",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "galactic_anvil",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/full_funny/blockstates/galactic_anvil.json",
+          "src/main/java/full_funny/block/entity/GalacticAnvilBlockEntity.java",
+          "src/main/resources/assets/full_funny/models/item/galactic_anvil.json",
+          "src/main/resources/assets/full_funny/models/block/galactic_anvil.json",
+          "src/main/java/full_funny/block/GalacticAnvilBlock.java",
+          "src/main/resources/data/full_funny/loot_table/blocks/galactic_anvil.json"
+        ]
+      },
+      "path": "~/GalacticAnvil"
+    },
+    {
+      "name": "GalacticAnvilEventHandler",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "galactic_anvil_event_handler",
+      "metadata": {
+        "dependencies": [],
+        "files": [
+          "src/main/java/full_funny/procedures/GalacticAnvilEventHandlerProcedure.java"
+        ]
+      },
+      "path": "~/GalacticAnvil"
+    },
+    {
+      "name": "GalacticAnvil1",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "galactic_anvil",
+      "metadata": {
+        "files": [
+          "src/main/java/full_funny/client/gui/GalacticAnvil1Screen.java",
+          "src/main/java/full_funny/world/inventory/GalacticAnvil1Menu.java"
+        ]
+      },
+      "path": "~/GalacticAnvil"
+    },
+    {
+      "name": "NBTMoonChecking1",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "nbt_moon_checking_1",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/NBTMoonChecking1Procedure.java"
+        ]
+      },
+      "path": "~/GalacticAnvil"
+    },
+    {
+      "name": "NBTMoonChecking0",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "nbt_moon_checking_0",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "immediatesourceentity",
+            "type": "entity"
+          },
+          {
+            "name": "sourceentity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/NBTMoonChecking0Procedure.java"
+        ]
+      },
+      "path": "~/GalacticAnvil"
+    },
+    {
+      "name": "NBTMoonChecking2",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "nbt_moon_checking_2",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/NBTMoonChecking2Procedure.java"
+        ]
+      },
+      "path": "~/GalacticAnvil"
+    },
+    {
+      "name": "GalacticAnvilCrafting",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "galactic_anvil_crafting",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/full_funny/advancement/recipes/galactic_anvil_crafting.json",
+          "src/main/resources/data/full_funny/recipe/galactic_anvil_crafting.json"
+        ]
+      },
+      "path": "~/GalacticAnvil"
+    },
+    {
+      "name": "Ice",
+      "type": "projectile",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "ice",
+      "metadata": {
+        "files": [
+          "src/main/java/full_funny/entity/IceEntity.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "IceHit",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "ice_hit",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "immediatesourceentity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/IceHitProcedure.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "IceUseMixinProcedure",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "ice_use_mixin_procedure",
+      "metadata": {
+        "dependencies": [],
+        "files": [
+          "src/main/java/full_funny/procedures/IceUseMixinProcedureProcedure.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "IceUse",
+      "type": "proceduralmixin",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "ice_use",
+      "metadata": {
+        "files": [
+          "src/main/java/full_funny/mixin/IceUseMixin.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "InhibitorUseFinish",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "inhibitor_use_finish",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/InhibitorUseFinishProcedure.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "Inhibitor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "inhibitor",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/full_funny/models/item/inhibitor.json",
+          "src/main/java/full_funny/item/InhibitorItem.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "ThroughShooting",
+      "type": "potioneffect",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "through_shooting",
+      "metadata": {
+        "files": [
+          "src/main/java/full_funny/potion/ThroughShootingMobEffect.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "ArrowThroughShootingTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "arrow_through_shooting_tick",
+      "metadata": {
+        "dependencies": [],
+        "files": [
+          "src/main/java/full_funny/procedures/ArrowThroughShootingTickProcedure.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "InhibitorCrafting",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "inhibitor_crafting",
+      "metadata": {
+        "files": [
+          "src/main/java/full_funny/recipe/brewing/InhibitorCraftingBrewingRecipe.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "IceFlyTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "ice_fly_tick",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "immediatesourceentity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/IceFlyTickProcedure.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "StrangeBlueIceTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "strange_blue_ice_tick",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/StrangeBlueIceTickProcedure.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "StrangeBlueIce",
+      "type": "block",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "strange_blue_ice",
+      "metadata": {
+        "files": [
+          "src/main/java/full_funny/block/StrangeBlueIceBlock.java",
+          "src/main/resources/assets/full_funny/models/item/strange_blue_ice.json",
+          "src/main/resources/assets/full_funny/models/block/strange_blue_ice.json",
+          "src/main/resources/data/full_funny/loot_table/blocks/strange_blue_ice.json",
+          "src/main/resources/assets/full_funny/blockstates/strange_blue_ice.json"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "StrangeBlueIceCrafting",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "strange_blue_ice_crafting",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/full_funny/recipe/strange_blue_ice.json",
+          "src/main/resources/data/full_funny/advancement/recipes/strange_blue_ice_crafting.json"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "StrangeBlueIceBroken",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "strange_blue_ice_broken",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/StrangeBlueIceBrokenProcedure.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "MathNBTIceTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "math_nbt_ice_tick",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/MathNBTIceTickProcedure.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "MathNBTIceTick1",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "math_nbt_ice_tick_1",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/MathNBTIceTick1Procedure.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "MathNBTIceTick2",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "math_nbt_ice_tick_2",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/full_funny/procedures/MathNBTIceTick2Procedure.java"
+        ]
+      },
+      "path": "~/Ice"
+    },
+    {
+      "name": "Freezing",
+      "type": "particle",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "freezing",
+      "metadata": {
+        "files": [
+          "src/main/java/full_funny/client/particle/FreezingParticle.java",
+          "src/main/resources/assets/full_funny/particles/freezing.json"
+        ]
+      },
+      "path": "~/Ice"
+    }
+  ],
+  "variable_elements": [
+    {
+      "name": "ice_place_flag",
+      "type": "logic",
+      "scope": "global",
+      "value": "false"
+    },
+    {
+      "name": "ice_shoot_flag",
+      "type": "logic",
+      "scope": "global",
+      "value": "false"
+    }
+  ],
+  "sound_elements": [
+    {
+      "name": "ice_launch",
+      "files": [
+        "ice_launch"
+      ],
+      "category": "neutral",
+      "subtitle": "Ice_Launch"
+    }
+  ],
+  "tag_elements": {
+    "ENCHANTMENTS:minecraft:tradeable": [
+      "~BlurryBoundaries@CUSTOM:BlurryBoundaries",
+      "~InformationSync@CUSTOM:InformationSync"
+    ],
+    "ENCHANTMENTS:minecraft:on_random_loot": [
+      "~BlurryBoundaries@CUSTOM:BlurryBoundaries",
+      "~InformationSync@CUSTOM:InformationSync"
+    ],
+    "ENCHANTMENTS:minecraft:non_treasure": [
+      "~BlurryBoundaries@CUSTOM:BlurryBoundaries",
+      "~InformationSync@CUSTOM:InformationSync"
+    ],
+    "BLOCKS:minecraft:mineable/pickaxe": [
+      "~StrangeBlueIce@CUSTOM:StrangeBlueIce",
+      "~GalacticAnvil@CUSTOM:GalacticAnvil"
+    ],
+    "BLOCKS:minecraft:needs_iron_tool": [
+      "~GalacticAnvil@CUSTOM:GalacticAnvil"
+    ]
+  },
+  "tab_element_order": {
+    "CUSTOM:FullFunny": [
+      "GalacticAnvil",
+      "SupernovaWarhammer",
+      "Inhibitor",
+      "StrangeBlueIce"
+    ]
+  },
+  "language_map": {
+    "en_us": {
+      "item_group.full_funny.full_funny": "Full Funny",
+      "item.full_funny.supernova_warhammer": "Supernova Warhammer",
+      "enchantment.full_funny.information_sync": "Information Sync",
+      "enchantment.full_funny.blurry_boundaries": "Blurry Boundaries",
+      "block.full_funny.galactic_anvil": "Galactic Anvil",
+      "gui.full_funny.galactic_anvil.label_empty": "Inventory",
+      "gui.full_funny.galactic_anvil.label_galactic_anvil": "Galactic Anvil",
+      "item.full_funny.inhibitor": "Inhibitor",
+      "effect.full_funny.through_shooting": "Through Shooting",
+      "item.full_funny.inhibitor.description_0": "§9Through Shooting (6:00)§r",
+      "subtitles.ice_launch": "Ice_Launch",
+      "block.full_funny.strange_blue_ice": "Strange Blue Ice"
+    },
+    "zh_cn": {
+      "item_group.full_funny.full_funny": "妙趣横生",
+      "item.full_funny.supernova_warhammer": "超新星巨锤",
+      "enchantment.full_funny.information_sync": "信息同步",
+      "enchantment.full_funny.blurry_boundaries": "界限模糊",
+      "block.full_funny.galactic_anvil": "银河砧",
+      "gui.full_funny.galactic_anvil.label_empty": "物品栏",
+      "gui.full_funny.galactic_anvil.label_galactic_anvil": "银河砧",
+      "item.full_funny.inhibitor": "无阻剂",
+      "effect.full_funny.through_shooting": "贯穿式射击",
+      "item.full_funny.inhibitor.description_0": "§9贯穿式射击 (6:00)",
+      "subtitles.ice_launch": "冰块：发射",
+      "block.full_funny.strange_blue_ice": "奇怪的蓝冰"
+    }
+  },
+  "metadata": {
+    "files": [
+      "src/main/java/full_funny/init/FullFunnyModScreens.java",
+      "src/main/java/full_funny/network/MenuStateUpdateMessage.java",
+      "src/main/java/full_funny/init/FullFunnyModMenus.java",
+      "src/main/java/full_funny/init/FullFunnyModMobEffects.java",
+      "src/main/java/full_funny/init/FullFunnyModParticleTypes.java",
+      "src/main/java/full_funny/init/FullFunnyModParticles.java",
+      "src/main/java/full_funny/init/FullFunnyModBlocks.java",
+      "src/main/java/full_funny/init/FullFunnyModBlockEntities.java",
+      "src/main/java/full_funny/init/FullFunnyModItems.java",
+      "src/main/java/full_funny/init/FullFunnyModEntities.java",
+      "src/main/java/full_funny/init/FullFunnyModEntityRenderers.java",
+      "src/main/java/full_funny/init/FullFunnyModSounds.java",
+      "src/main/java/full_funny/init/FullFunnyModTabs.java",
+      "src/main/java/full_funny/network/FullFunnyModVariables.java",
+      "src/main/resources/pack.mcmeta",
+      "src/main/resources/META-INF/neoforge.mods.toml",
+      "src/main/resources/assets/full_funny/sounds.json",
+      "src/main/java/full_funny/init/FullFunnyModModels.java",
+      "src/main/java/full_funny/client/RenderUtils.java",
+      "src/main/resources/full_funny.mixins.json",
+      "src/main/java/full_funny/FullFunnyMod.java",
+      "src/main/resources/META-INF/accesstransformer.cfg"
+    ]
+  },
+  "foldersRoot": {
+    "name": "~",
+    "children": [
+      {
+        "name": "GalacticAnvil",
+        "children": []
+      },
+      {
+        "name": "SupernovaWarhammer",
+        "children": []
+      },
+      {
+        "name": "Ice",
+        "children": []
+      },
+      {
+        "name": "WildDogMilk",
+        "children": []
+      },
+      {
+        "name": "WhirlwindLauncher",
+        "children": []
+      }
+    ]
+  },
+  "workspaceSettings": {
+    "modid": "full_funny",
+    "modName": "Full Funny",
+    "version": "1.2.0",
+    "description": "添加了新物品——旋风发射器 并优化了[超新星巨锤]",
+    "author": "屑渔桶子Pro",
+    "websiteURL": "https://space.bilibili.com/417059009?spm_id_from=333.788.0.0",
+    "license": "Ace3 Style BSD",
+    "serverSideOnly": false,
+    "modPicture": "logo",
+    "requiredMods": [],
+    "dependencies": [],
+    "dependants": [],
+    "mcreatorDependencies": [],
+    "currentGenerator": "neoforge-26.1.2",
+    "credits": "无",
+    "modElementsPackage": "full_funny"
+  },
+  "mcreatorVersion": 202600229418
+}

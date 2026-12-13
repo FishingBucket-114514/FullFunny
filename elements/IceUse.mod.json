@@ -1,0 +1,22 @@
+{
+  "_fv": 89,
+  "_type": "proceduralmixin",
+  "definition": {
+    "mixins": [
+      "IceUseMixin"
+    ],
+    "className": "net.minecraft.world.item.BlockItem",
+    "methodName": "useOn(UseOnContext)",
+    "rawMethodName": "useOn",
+    "isStatic": false,
+    "methodReturnType": "InteractionResult",
+    "methodParameters": [
+      "UseOnContext"
+    ],
+    "methodParameterNames": [
+      "p_40581_"
+    ],
+    "headTail": "HEAD",
+    "procedure": "IceUseMixinProcedure"
+  }
+}

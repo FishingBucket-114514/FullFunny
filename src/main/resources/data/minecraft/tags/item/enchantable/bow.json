@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bow",
+    "full_funny:copper_throwing_disc",
+    "full_funny:iron_throwing_disc",
+    "full_funny:golden_throwing_disc",
+    "full_funny:diamond_throwing_disc",
+    "full_funny:netherite_throwing_disc",
+    "full_funny:mace_throwing_disc",
+    "full_funny:sculk_throwing_disc",
+    "full_funny:ender_throwing_disc"
+  ]
+}

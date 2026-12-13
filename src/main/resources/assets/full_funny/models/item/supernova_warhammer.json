@@ -1,0 +1,7 @@
+{
+  "parent": "full_funny:custom/supernovawar_hammer",
+  "textures": {
+    "0": "full_funny:block/supernovawarhammer",
+    "particle": "minecraft:item/brush"
+  }
+}

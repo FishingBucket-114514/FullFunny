@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "full_funny:item/copper_throwing_disc"
+  }
+}

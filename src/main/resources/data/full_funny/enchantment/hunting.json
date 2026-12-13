@@ -1,0 +1,21 @@
+{
+  "description": {
+    "translate": "enchantment.full_funny.hunting"
+  },
+  "supported_items": "#full_funny:throwing_discs",
+  "weight": 7,
+  "max_level": 3,
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 11
+  },
+  "max_cost": {
+    "base": 18,
+    "per_level_above_first": 11
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "any"
+  ],
+  "exclusive_set": []
+}

@@ -1,0 +1,25 @@
+{
+  "_fv": 89,
+  "_type": "particle",
+  "definition": {
+    "texture": "freezing",
+    "animate": true,
+    "frameDuration": 6,
+    "width": 0.19999999999999998,
+    "height": 0.2,
+    "scale": {
+      "fixedValue": 1.0
+    },
+    "fixedScale": false,
+    "speedFactor": 1.0,
+    "gravity": 0.6,
+    "maxAge": 7,
+    "maxAgeDiff": 2,
+    "angularVelocity": 0.05,
+    "angularAcceleration": 0.02,
+    "canCollide": true,
+    "alwaysShow": false,
+    "emissiveRendering": false,
+    "renderType": "TRANSLUCENT"
+  }
+}

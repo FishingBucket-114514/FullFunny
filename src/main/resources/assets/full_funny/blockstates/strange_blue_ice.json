@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "full_funny:block/strange_blue_ice"
+    },
+    "facing=east": {
+      "model": "full_funny:block/strange_blue_ice",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "full_funny:block/strange_blue_ice",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "full_funny:block/strange_blue_ice",
+      "y": 270
+    }
+  }
+}

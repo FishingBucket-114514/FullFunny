@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:flow_armor_trim_smithing_template",
+  "base": "full_funny:netherite_throwing_disc",
+  "addition": "minecraft:heavy_core",
+  "result": {
+    "id": "full_funny:mace_throwing_disc",
+    "count": 1
+  }
+}

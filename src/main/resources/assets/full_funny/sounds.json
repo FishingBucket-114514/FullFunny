@@ -1,0 +1,56 @@
+{
+  "ice_launch": {
+    "subtitle": "subtitles.ice_launch",
+    "sounds": [
+      {
+        "name": "full_funny:ice_launch",
+        "stream": false
+      }
+    ]
+  },
+  "disc_throw": {
+    "subtitle": "subtitles.full_funny.disc_throw",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.throw",
+        "type": "event"
+      }
+    ]
+  },
+  "disc_hit": {
+    "subtitle": "subtitles.full_funny.disc_hit",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "disc_return": {
+    "subtitle": "subtitles.full_funny.disc_return",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.return",
+        "type": "event"
+      }
+    ]
+  },
+  "disc_riptide": {
+    "subtitle": "subtitles.full_funny.disc_riptide",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.riptide_3",
+        "type": "event"
+      }
+    ]
+  },
+  "disc_follow": {
+    "subtitle": "subtitles.full_funny.disc_follow",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.return",
+        "type": "event"
+      }
+    ]
+  }
+}

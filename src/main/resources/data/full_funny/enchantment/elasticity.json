@@ -1,0 +1,21 @@
+{
+  "description": {
+    "translate": "enchantment.full_funny.elasticity"
+  },
+  "supported_items": "#full_funny:throwing_discs",
+  "weight": 5,
+  "max_level": 4,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 9
+  },
+  "max_cost": {
+    "base": 25,
+    "per_level_above_first": 9
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "any"
+  ],
+  "exclusive_set": []
+}

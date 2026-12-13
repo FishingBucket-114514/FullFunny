@@ -1,0 +1,8 @@
+{
+  "gamerule.minecraft.black_hole_affects_players": "黑洞影响玩家",
+  "gamerule.minecraft.black_hole_affects_players.description": "用于控制黑洞是否吸引玩家",
+  "gamerule.minecraft.dose_hole_grow": "黑洞属性成长",
+  "gamerule.minecraft.dose_hole_grow.description": "用于控制黑洞是否因半径变大而其他属性变大",
+  "gamerule.minecraft.do_mob_throwing_disc_have_effects": "飞盘变种带药水",
+  "gamerule.minecraft.do_mob_throwing_disc_have_effects.description": "用于控制飞盘变种生物手里的飞盘是否可能附带药水效果"
+}

@@ -1,0 +1,29 @@
+{
+  "description": {
+    "translate": "enchantment.full_funny.momentum_increase"
+  },
+  "supported_items": [
+    "full_funny:copper_throwing_disc",
+    "full_funny:iron_throwing_disc",
+    "full_funny:golden_throwing_disc",
+    "full_funny:diamond_throwing_disc",
+    "full_funny:netherite_throwing_disc",
+    "full_funny:sculk_throwing_disc",
+    "minecraft:trident"
+  ],
+  "weight": 15,
+  "max_level": 5,
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 9
+  },
+  "max_cost": {
+    "base": 16,
+    "per_level_above_first": 9
+  },
+  "anvil_cost": 3,
+  "slots": [
+    "any"
+  ],
+  "exclusive_set": []
+}

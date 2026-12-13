@@ -1,0 +1,10 @@
+{
+  "type": "full_funny:sculk_disc",
+  "template": "minecraft:ward_armor_trim_smithing_template",
+  "base": "full_funny:diamond_throwing_disc",
+  "addition": "minecraft:sculk_catalyst",
+  "result": {
+    "id": "full_funny:sculk_throwing_disc",
+    "count": 1
+  }
+}

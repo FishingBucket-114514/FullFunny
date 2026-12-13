@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:enchantable/mining_loot",
+    "#full_funny:throwing_discs"
+  ]
+}

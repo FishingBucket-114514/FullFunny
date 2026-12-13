@@ -1,0 +1,8 @@
+{
+  "gamerule.minecraft.black_hole_affects_players": "玄洞及于玩家",
+  "gamerule.minecraft.black_hole_affects_players.description": "玄洞引玩家与否",
+  "gamerule.minecraft.dose_hole_grow": "玄洞属性之长",
+  "gamerule.minecraft.dose_hole_grow.description": "玄洞之半径增而他性亦长否",
+  "gamerule.minecraft.do_mob_throwing_disc_have_effects": "飛盤變種附藥",
+  "gamerule.minecraft.do_mob_throwing_disc_have_effects.description": "飛盤變種手中之盤或附藥效否"
+}

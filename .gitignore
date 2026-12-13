@@ -1,0 +1,27 @@
+# Editor / IDE metadata
+.mcreator/
+.vscode/
+.workbuddy/
+.idea/
+.eclipse/
+
+# Build outputs
+build/
+build2612/
+dist/
+
+# Gradle cache and generated patch script
+.gradle/
+mcreator.gradle
+
+# Backups, scratch files and local runtime data
+.backup/
+run/
+logs/
+_tmp*
+*.log
+__pycache__/
+*.pyc
+
+# Dev-only helper scripts (not part of the mod itself)
+tools/

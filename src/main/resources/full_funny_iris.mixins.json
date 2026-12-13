@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "package": "full_funny.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "IrisBlindFactorBridgeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.4"
+}

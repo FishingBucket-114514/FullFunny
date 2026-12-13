@@ -1,0 +1,8 @@
+{
+  "gamerule.minecraft.black_hole_affects_players": "Black Hole Affects Players",
+  "gamerule.minecraft.black_hole_affects_players.description": "Controls whether the black hole attracts players",
+  "gamerule.minecraft.dose_hole_grow": "Black Hole Attribute Growth",
+  "gamerule.minecraft.dose_hole_grow.description": "Controls whether the black hole's other attributes grow with its radius",
+  "gamerule.minecraft.do_mob_throwing_disc_have_effects": "Mob Discs Have Potion Effects",
+  "gamerule.minecraft.do_mob_throwing_disc_have_effects.description": "Controls whether disc-wielding mobs can spawn with potion effects on their discs"
+}

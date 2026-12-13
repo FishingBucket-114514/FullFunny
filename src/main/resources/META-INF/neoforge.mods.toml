@@ -1,0 +1,46 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="Ace3 Style BSD"
+
+[[mods]]
+modId="full_funny"
+version="1.3.7"
+displayName="Full Funny"
+displayURL="https://space.bilibili.com/417059009?spm_id_from=333.788.0.0"
+logoFile="logo.png"
+credits="\u65E0"
+authors="\u5C51\u6E14\u6876\u5B50Pro"
+description="将27.1的飞盘移植至26.1.2，并进行了特性拓展。 \n小版本更新：削弱了[动量增加]附魔并修复了一直以来都有的Bug——盾牌拦截来自玩家阵营飞盘时会扣除大量耐久值。"
+
+# Start of user code block mod configuration
+# End of user code block mod configuration
+
+[[mixins]]
+    config = "full_funny.mixins.json"
+
+# 只在装了 Iris 时才应用；没装时整个配置静默跳过（required=false）
+[[mixins]]
+    config = "full_funny_iris.mixins.json"
+
+# Start of user code block custom mixins
+# End of user code block custom mixins
+
+[[dependencies.full_funny]]
+    modId="neoforge"
+    type="required"
+    versionRange="[26.1.2.71,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.full_funny]]
+    modId="minecraft"
+    type="required"
+    versionRange="[26.1.2]"
+    ordering="AFTER"
+    side="BOTH"
+
+
+
+
+# Start of user code block dependencies configuration
+# End of user code block dependencies configuration

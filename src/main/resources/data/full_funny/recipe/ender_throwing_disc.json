@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:eye_armor_trim_smithing_template",
+  "base": "full_funny:iron_throwing_disc",
+  "addition": "minecraft:ender_pearl",
+  "result": {
+    "id": "full_funny:ender_throwing_disc",
+    "count": 1
+  }
+}

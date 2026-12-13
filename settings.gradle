@@ -1,0 +1,11 @@
+pluginManagement {
+    repositories {
+        mavenLocal()
+        gradlePluginPortal()
+    }
+}
+
+// 故意不声明任何 settings 插件（原来的 foojay-resolver-convention 需要联网解析插件，
+// IDEA 用默认 GRADLE_USER_HOME 时可能卡住/失败）。JDK 25 的定位靠 gradle.properties 里的
+// org.gradle.java.installations.paths，离线就能解析 toolchain。
+rootProject.name = 'full_funny'

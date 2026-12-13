@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "full_funny:galactic_anvil_emissive",
+    "model": "full_funny:item/galactic_anvil"
+  },
+  "oversized_in_gui": true
+}

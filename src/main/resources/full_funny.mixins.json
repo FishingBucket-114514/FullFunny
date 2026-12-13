@@ -1,0 +1,39 @@
+{
+  "required": true,
+  "package": "full_funny.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "IceUseMixin",
+    "ServerGamePacketListenerImplLauncherReachMixin",
+    "EnchantmentHelperPostAttackMixin",
+    "CreativeHammerBlockBreakServerMixin",
+    "EnclosureMobilityMixin",
+    "MobEffectInstanceDurationMixin",
+    "DispenserDiscBehaviorMixin"
+  ],
+  "client": [
+    "BlackHoleParticleMixin",
+    "BlackHoleEntityScaleMixin",
+    "BlackHoleFallingBlockMixin",
+    "BlackHoleWeatherMixin",
+    "BlackHoleWeatherRenderMixin",
+    "BlackHolePlayerPullMixin",
+    "BlackHoleFluidMixin",
+    "BlackHoleBlackoutMixin",
+    "EntityTeamColorMixin",
+    "CreativeTabLabelMixin",
+    "FogRendererMixin",
+    "BlindnessFogEnvironmentMixin",
+    "SodiumIrisFogBridgeMixin",
+    "EnclosureSkyMixin",
+    "CreativeHammerBlockBreakMixin",
+    "ConfigurationScreenSectionMixin",
+    "MouseHandlerZoomMixin",
+    "CameraZoomClampMixin",
+    "GuiCrosshairColorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.4"
+}

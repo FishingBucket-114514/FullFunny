@@ -1,0 +1,323 @@
+// ============================================================================================
+// 26.1.2 模组工程（离线可用）：不依赖 net.neoforged.moddev，也不需要访问 maven.neoforged.net。
+//
+// 编译 classpath 全部来自本机已装的 NeoForge 26.1.2.71：
+//   * build2612/minecraft-patched-26.1.2.71-merged.jar   补丁后的 Minecraft 类（含名字映射）
+//   * F:\MC\.minecraft\libraries\...                    版本 json 里列出的全部运行库
+//   * F:\MC\.minecraft\libraries\net\neoforged\neoforge\26.1.2.71\*.jar   NeoForge 自己的类
+//   * libs/*.jar                                        Jade / JEI（compileOnly）
+//
+// 产物：build/libs/[妙趣横生]full_funny-v<版本>-MC26.1.2-NeoForge26.1.2.71+.jar
+//
+// 在 IDEA 里怎么用：
+//   Gradle 工具窗口 → Tasks → build → jar（或 build）  → jar 出现在 build/libs
+//   Gradle 工具窗口 → Tasks → other → export            → 另存一份到 dist/26.1.2/
+//   命令行等价：gradlew jar / gradlew export
+//
+// 注意：如果 MCreator 重新生成这个文件，会换回 moddev 版本（那需要联网）。把
+// tools/build.gradle.offline 拷回 build.gradle 即可恢复离线构建。
+// ============================================================================================
+
+plugins {
+    id 'java'
+}
+
+def mcVersion = '26.1.2'
+def nfVersion = '26.1.2.71'
+def gameDir = file('F:/MC/.minecraft')
+def namePrefix = (findProperty('namePrefix') ?: '妙趣横生').toString()
+
+// 版本号 / modid 从模组元数据读，单点
+def tomlFile = file('src/main/resources/META-INF/neoforge.mods.toml')
+if (!tomlFile.isFile()) {
+    throw new GradleException("找不到 ${tomlFile}")
+}
+def toml = tomlFile.text
+def modIdMatch = (toml =~ /(?m)^\s*modId\s*=\s*"([^"]+)"/)
+def versionMatch = (toml =~ /(?m)^\s*version\s*=\s*"([^"]+)"/)
+if (!modIdMatch.find() || !versionMatch.find()) {
+    throw new GradleException('neoforge.mods.toml 里读不到 modId / version')
+}
+def modId = modIdMatch.group(1)
+def modVersion = versionMatch.group(1)
+
+// build/libs 里的产物名保持 MCreator 生成器的默认形状：modid-1.0.jar
+// （MCreator 的导出步骤就是去 build/libs 认这个文件名；自定义命名会让人/脚本找不到包）
+// 友好命名（[妙趣横生]full_funny-v<版本>-MC26.1.2-…）由 export / installModJar 负责。
+version = '1.0'
+base.archivesName = 'modid'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// ---- 26.1.2 编译 classpath（本机 NeoForge 安装）----
+// 补丁后的 Minecraft jar 放在 tools/mc2612-deps 下（不要叫 build*，避免被当成构建产物清掉）。
+def mergedJarCandidates = [
+        file("tools/mc2612-deps/minecraft-patched-${nfVersion}-merged.jar"),
+        file("build2612/minecraft-patched-${nfVersion}-merged.jar"),
+        file("G:/McrTest/26.2test/build/moddev/artifacts/minecraft-patched-${nfVersion}-merged.jar"),
+]
+def mergedJar = mergedJarCandidates.find { it.isFile() }
+if (mergedJar == null) {
+    throw new GradleException("找不到 minecraft-patched-${nfVersion}-merged.jar，试过：\n" +
+            mergedJarCandidates.collect { '  - ' + it }.join('\n'))
+}
+
+def instanceDir = new File(gameDir, "versions/${mcVersion}-NeoForge_${nfVersion}")
+def versionJsonFile = new File(instanceDir, "${instanceDir.name}.json")
+if (!versionJsonFile.isFile()) {
+    throw new GradleException("找不到 26.1.2 实例的版本 json：${versionJsonFile}\n" +
+            "（需要本机装着 MC ${mcVersion} + NeoForge ${nfVersion}，脚本 tools/mc2612.py 用的也是它）")
+}
+def versionJson = new groovy.json.JsonSlurper().parse(versionJsonFile)
+
+// 版本 json 里有的库条目没有 downloads 字段（安装器本地生成/补丁产物，比如补丁后的 Minecraft jar），
+// 只有 maven 坐标；这里按坐标自己推出路径，否则会漏掉 minecraft-client-patched 导致启动报
+// "The patched Minecraft jar is missing"。
+def mavenPath = { String name ->
+    def parts = (name ?: '').split(':')
+    if (parts.length < 3) return null
+    def classifier = parts.length > 3 ? parts[3] : null
+    def file = "${parts[1]}-${parts[2]}${classifier ? '-' + classifier : ''}.jar"
+    return parts[0].replace('.', '/') + "/${parts[1]}/${parts[2]}/${file}"
+}
+
+def libraryJars = (versionJson.libraries ?: []).findAll { lib ->
+    def coords = (lib.name ?: '') as String
+    !coords.contains(':natives-') && !(lib.natives != null && !lib.natives.isEmpty())
+}.collect { lib ->
+    def path = lib.downloads?.artifact?.path ?: mavenPath((lib.name ?: '') as String)
+    path ? new File(gameDir, "libraries/${path}") : null
+}.findAll { it != null && it.isFile() }
+
+def neoforgeJars = fileTree(new File(gameDir, "libraries/net/neoforged/neoforge/${nfVersion}")) {
+    include '*.jar'
+}.files
+
+dependencies {
+    compileOnly files(mergedJar)
+    compileOnly files(libraryJars)
+    compileOnly files(neoforgeJars)
+    // 可选兼容层：Jade / JEI（运行期由玩家自己的 mods 提供）
+    compileOnly fileTree('libs') { include '*.jar' }
+}
+
+// build/libs 里的文件名保持 MCreator 生成器的默认形状：modid-1.0.jar
+// （MCreator 的导出步骤就是去 build/libs 找这个文件再改名；用自定义文件名会让人找不到包）
+// 友好命名（[妙趣横生]full_funny-v<版本>-MC26.1.2-NeoForge26.1.2.71+.jar）由 export / installModJar 负责。
+def friendlyJarName = "[${namePrefix}]${modId}-v${modVersion}-MC${mcVersion}-NeoForge${nfVersion}+.jar"
+
+tasks.named('jar', Jar) {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    // IDEA 里跑 jar 任务时（尤其 UP-TO-DATE 的情况）把产物位置明确打出来，
+    // 免得以为「没导出」——目录是 build\libs，不是 build\lib。
+    doLast {
+        def out = archiveFile.get().asFile
+        println "[jar] 产物: ${out.absolutePath}"
+        println "[jar] 大小: ${out.length()} 字节, 时间: ${new Date(out.lastModified())}"
+        println "[jar] 放进游戏 mods 用-friendly 命名: gradlew export / installModJar"
+    }
+}
+
+// 删掉目录里同 modId 的其它 jar（只保留本次生成的那份）。
+// ★ 教训：先前面只有 installModJar 会清理，export 不清理，结果 mods 里同时存在
+//   新旧两个 full_funny，FML 加载了旧的那份 —— 所有修复都"看起来没生效"。
+def pruneStaleJars = { File dir, String keepName ->
+    if (dir == null || !dir.isDirectory()) return
+    dir.listFiles()?.each { f ->
+        if (f != null && f.isFile() && f.name.contains(modId) && f.name.endsWith('.jar') && f.name != keepName) {
+            if (f.delete()) {
+                println "[export] 清理旧 jar: ${f.name}"
+            }
+        }
+    }
+}
+
+// IDEA / 命令行一键另存到 dist/<mc 版本>/（文件名用友好命名）
+//
+// ★ 运行中的游戏不允许被替换 jar：FML 的 ModuleClassLoader 按偏移读条目，文件被改写后
+//   任何首次加载的类都会抛 `ZipException: invalid LOC header` → 崩档。
+//   （2026-11-18 实际踩过一次：runClient 开着时跑了 export。）
+//
+//   探测「游戏在不在跑」在本机试过很多办法都不可靠（ProcessHandle 读不到命令行、
+//   wmic/powershell 在 Gradle 子进程里拿不到输出、FileChannel.tryLock 永远成功），
+//   所以这里不猜，直接<b>试着打开目标 jar 写入</b>：真的能写就说明没人占着；
+//   写不了就把异常原样抛出来（Windows 会给出 "The process cannot access the file"）。
+def assertWritableModJar = { File target ->
+    if (target == null || !target.exists()) return
+    try {
+        def probe = new java.io.FileOutputStream(target, true)
+        probe.write(new byte[0])
+        probe.close()
+    } catch (Throwable denied) {
+        throw new GradleException(
+                "无法替换运行中的 mod jar：" + target.name + "\n" + denied.message + "\n" +
+                '游戏大概还开着 —— 先关掉游戏再执行。运行中替换 jar 会让类加载器读到损坏条目，进游戏直接崩溃。')
+    }
+}
+
+tasks.register('export', Copy) {
+    group = 'build'
+    description = "把 mod jar 以友好命名拷到 dist/${mcVersion}/"
+    dependsOn tasks.named('jar')
+    // 清掉 dist 里同 modId 的旧版本，避免目录里堆多个版本分不清哪个是最新
+    doFirst { pruneStaleJars(destinationDir, friendlyJarName) }
+    doFirst { assertWritableModJar(destinationDir.listFiles()?.find { it.name == friendlyJarName }) }
+    from tasks.named('jar').flatMap { it.archiveFile }
+    rename { friendlyJarName }
+    into layout.projectDirectory.dir("dist/${mcVersion}")
+}
+
+// ============================================================================================
+// 游戏内测试：gradlew runClient（IDEA 里就是 Tasks → neoforge/runs → runClient，可 Run 也可 Debug）
+//
+// 本工作区没有 moddev，所以这里按「启动器」的方式复刻 26.1.2 实例的启动参数：
+// 直接读 versions/26.1.2-NeoForge_26.1.2.71/*.json 里的 arguments.jvm / arguments.game，
+// 代入 ${classpath} / ${natives_directory} / ${auth_*} 等占位符，然后用 JavaExec 启动。
+//   * 运行目录 = 那个实例目录（沿用你的 mods / saves / config / 光影）
+//   * 启动前会先把最新的 build/libs jar 装进它的 mods/（installModJar）
+// ============================================================================================
+def instanceJar = new File(instanceDir, "${instanceDir.name}.jar")
+def nativesDir = new File(instanceDir, "${instanceDir.name}-natives")
+// 生产式启动的 classpath 只需要「启动器/框架库」（版本 json 的 libraries 里就有 loader、earlydisplay、
+// mixin、ASM…）。**不能**把 Minecraft / NeoForge 的 jar 放进来：FML 在 PROD 模式下会自己从
+// -DlibraryDirectory + --fml.* 参数解析并加载补丁后的 Minecraft 与 NeoForge 本体；
+// 一旦 classpath 里出现 MC/NF 的类，FML 会当成「合并的 dev jar」并要求 Minecraft-Dists 清单属性，直接报错。
+def playableJars = libraryJars
+def playClasspath = files(playableJars)
+
+// 运行目录（相当于 moddev 的 run/）：
+//   默认 = 工作区内的 run/26.1.2，自带 mods / saves / logs / config，
+//   启动前 installModJar 会把最新 jar 装进 run/26.1.2/mods/。
+//   想跑你自己的整合包实例：gradlew runClient -PdevGameDir=F:/MC/.minecraft/versions/26.1.2-NeoForge_26.1.2.71
+def devGameDir = file((findProperty('devGameDir') ?: new File(projectDir, 'run/26.1.2').absolutePath).toString())
+
+// 启动前把最新 jar 装进 mods/（文件名用友好命名）：删掉旧的同 modid jar，避免同 id 两份
+tasks.register('installModJar', Copy) {
+    group = 'neoforge'
+    description = "把 build/libs 里的 mod jar 装进运行目录的 mods/（默认 26.1.2 测试实例）"
+    dependsOn tasks.named('jar')
+    from tasks.named('jar').flatMap { it.archiveFile }
+    rename { friendlyJarName }
+    into new File(devGameDir, 'mods')
+    doFirst {
+        // 游戏开着的时候 jar 会被锁住 / 会被读成损坏条目
+        assertWritableModJar(new File(new File(devGameDir, 'mods'), friendlyJarName))
+        def modsDir = new File(devGameDir, 'mods')
+        if (modsDir.isDirectory()) {
+            modsDir.listFiles()?.each { f ->
+                if (f.isFile() && f.name.contains(modId) && f.name.endsWith('.jar') && f.name != friendlyJarName) {
+                    f.delete()
+                }
+            }
+        }
+    }
+}
+
+// ---------------- 把版本 json 变成可执行的 JVM / 程序参数 ----------------
+def rulesAllow = { entry ->
+    def rules = entry.rules
+    if (rules == null) return true
+    // 启动器规则：有 rules 时默认不允许，逐条命中后以最后一条命中的 action 为准
+    boolean allowed = false
+    for (rule in rules) {
+        boolean matches = true
+        def os = rule.os
+        if (os != null) {
+            if (os.name != null && os.name != 'windows') matches = false
+            if (os.arch != null && os.arch != 'x86') matches = false   // 本机是 amd64，只跳过 32 位专属参数
+        }
+        if (rule.features != null) matches = false                     // demo / 自定义分辨率 / quickPlay 一律不启用
+        if (matches) allowed = (rule.action == 'allow')
+    }
+    return allowed
+}
+
+def placeholders = [
+        '${natives_directory}'  : nativesDir.absolutePath,
+        '${library_directory}'  : new File(gameDir, 'libraries').absolutePath,
+        '${classpath_separator}': File.pathSeparator,
+        '${launcher_name}'      : 'dsh-dev',
+        '${launcher_version}'   : '1.0',
+        '${version_name}'       : versionJson.id,
+        '${game_directory}'     : devGameDir.absolutePath,
+        '${assets_root}'        : new File(gameDir, 'assets').absolutePath,
+        '${assets_index_name}'  : versionJson.assetIndex.id,
+        '${auth_player_name}'   : (findProperty('devName') ?: 'Dev').toString(),
+        '${auth_uuid}'          : '00000000000000000000000000000001',
+        '${auth_access_token}'  : '0',
+        '${clientid}'           : '',
+        '${auth_xuid}'          : '',
+        '${user_type}'          : 'legacy',
+        '${version_type}'       : versionJson.type ?: 'release',
+]
+
+def expandArgs = { List raw ->
+    def result = []
+    raw.each { entry ->
+        List values
+        if (entry instanceof String) {
+            values = [entry]
+        } else if (rulesAllow(entry)) {
+            def v = entry.value
+            values = (v instanceof List) ? v : [v]
+        } else {
+            return
+        }
+        values.each { value ->
+            def text = value.toString()
+            placeholders.each { key, replacement -> text = text.replace(key, replacement) }
+            result << text
+        }
+    }
+    return result
+}
+
+// json 里的 -cp ${classpath} 交给 JavaExec 的 classpath 属性来生成，避免重复 -cp
+def rawJvmArgs = (versionJson.arguments?.jvm ?: []).findAll { it != '-cp' && it != '${classpath}' }
+def runJvmArgs = expandArgs(rawJvmArgs)
+
+// 测试用启动器里额外加的两个「开发环境专用」开关（不影响分发的 jar）：
+//   1) CustomSkinLoader 的 CoreMod 补丁在非官方启动器里常常匹配不到字节码，会抛
+//      "Patch 'customskinloader:skin-manager-patch' ... did not modify any bytecode" 导致客户端起不来。
+//      它自己给的豁免参数就是这个（皮肤补丁失效，但不影响本模组测试）。
+//   2) 离线身份是假 token，Realms/会话服务会刷 429，把 Realms 相关请求降到噪声级别。
+runJvmArgs += '-Dcustomskinloader.ignorePatchFailure=true'
+// C-2 光影描边诊断：gradlew runClient -PoutlineSelftest  →  自动把最近的生物当描边目标
+if (project.hasProperty('outlineSelftest')) {
+    runJvmArgs += '-Dfull_funny.outlineSelftest=true'
+}
+if (!runJvmArgs.any { it.startsWith('-Dminecraft.api.') }) {
+    runJvmArgs += '-Dminecraft.api.env=custom'
+}
+def runProgramArgs = expandArgs(versionJson.arguments?.game ?: [])
+// 自动进存档（临时给 C-2 光影描边调试用）：gradlew runClient -PquickPlayWorld=新的世界
+if (project.hasProperty('quickPlayWorld')) {
+    runProgramArgs = runProgramArgs + ["--quickPlaySingleplayer", project.property('quickPlayWorld').toString()]
+}
+
+tasks.register('runClient', JavaExec) {
+    group = 'neoforge'
+    description = "启动 MC ${mcVersion} + NeoForge ${nfVersion} 客户端（带本模组，运行目录 = 工作区内 run/26.1.2）"
+    dependsOn tasks.named('installModJar')
+    mainClass = versionJson.mainClass
+    classpath = playClasspath
+    workingDir = devGameDir
+    jvmArgs = runJvmArgs
+    args = runProgramArgs
+    maxHeapSize = (findProperty('devMemory') ?: '4G').toString()
+    // 让 IDEA 的 Debug 能立刻连上（IDEA 自己会再追加调试参数；这里只保证不被 Gradle 吞掉输出）
+    standardOutput = System.out
+    errorOutput = System.err
+    ignoreExitValue = true
+}
+
+apply from: 'mcreator.gradle'

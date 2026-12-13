@@ -1,0 +1,54 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "full_funny:orbit_deployed",
+          "ignore_default": true,
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "full_funny:item/empty_disc"
+          },
+          "on_false": {
+            "type": "minecraft:condition",
+            "property": "minecraft:has_component",
+            "component": "full_funny:sculk_spread",
+            "ignore_default": true,
+            "on_true": {
+              "type": "minecraft:model",
+              "model": "full_funny:item/sculk_throwing_disc_spread"
+            },
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "full_funny:item/sculk_throwing_disc"
+            }
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "property": "minecraft:has_component",
+      "component": "full_funny:sculk_spread",
+      "ignore_default": true,
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "full_funny:item/sculk_throwing_disc_spread"
+      },
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "full_funny:item/sculk_throwing_disc"
+      }
+    }
+  }
+}

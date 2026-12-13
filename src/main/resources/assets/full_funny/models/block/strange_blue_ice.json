@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "full_funny:block/strange_blue_ice",
+    "up": "full_funny:block/strange_blue_ice",
+    "north": "full_funny:block/strange_blue_ice",
+    "east": "full_funny:block/strange_blue_ice",
+    "south": "full_funny:block/strange_blue_ice",
+    "west": "full_funny:block/strange_blue_ice",
+    "particle": "full_funny:block/strange_blue_ice"
+  },
+  "render_type": "solid"
+}

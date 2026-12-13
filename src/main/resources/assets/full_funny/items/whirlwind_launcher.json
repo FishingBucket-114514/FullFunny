@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "full_funny:whirlwind_launcher_emissive",
+    "model": "full_funny:item/whirlwind_launcher"
+  },
+  "oversized_in_gui": true
+}

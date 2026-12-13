@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "full_funny:blocks/strange_blue_ice",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "full_funny:strange_blue_ice"
+        }
+      ]
+    }
+  ]
+}

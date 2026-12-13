@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:dragon_breath",
+  "base": "minecraft:anvil",
+  "addition": "minecraft:amethyst_shard",
+  "result": {
+    "id": "full_funny:galactic_anvil"
+  }
+}

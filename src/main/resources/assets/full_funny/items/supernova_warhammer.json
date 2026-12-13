@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "full_funny:supernova_warhammer_emissive",
+    "model": "full_funny:item/supernova_warhammer"
+  },
+  "oversized_in_gui": true
+}

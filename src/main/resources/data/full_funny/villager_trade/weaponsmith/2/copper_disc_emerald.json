@@ -1,0 +1,13 @@
+{
+  "wants": {
+    "id": "full_funny:copper_throwing_disc",
+    "count": 3
+  },
+  "gives": {
+    "id": "minecraft:emerald",
+    "count": 1
+  },
+  "max_uses": 12.0,
+  "xp": 5.0,
+  "reputation_discount": 0.05
+}
